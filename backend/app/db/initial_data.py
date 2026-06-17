@@ -1,14 +1,7 @@
-from app.db.base import Base
-from app.db.session import engine, SessionLocal
-from app.models.user import User
-from app.services.user_service import get_user_by_username, create_user
+from app.db.session import database
+from app.services.user_service import create_user, get_user_by_username
 
 
-def init_db() -> None:
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        if not get_user_by_username(db, "admin"):
-            create_user(db, username="admin", password="admin123")
-    finally:
-        db.close()
+async def init_db() -> None:
+    if await get_user_by_username(database, "admin") is None:
+        await create_user(database, username="admin", password="admin123")

@@ -13,7 +13,7 @@ class UserLogin(BaseModel):
     password: str
 
 class UserRead(BaseModel):
-    id: int
+    id: str
     username: str
     is_active: bool
 

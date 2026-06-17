@@ -1,13 +1,6 @@
-from datetime import datetime
-from sqlalchemy import Column, Integer, String, Boolean, DateTime
+from pydantic import BaseModel
 
-from app.db.base import Base
-
-class User(Base):
-    __tablename__ = "users"
-
-    id = Column(Integer, primary_key=True, index=True)
-    username = Column(String(120), unique=True, index=True, nullable=False)
-    hashed_password = Column(String(256), nullable=False)
-    is_active = Column(Boolean, default=True)
-    created_at = Column(DateTime, default=datetime.utcnow)
+class User(BaseModel):
+    username: str
+    hashed_password: str
+    is_active: bool = True

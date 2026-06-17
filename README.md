@@ -14,6 +14,9 @@ Proyecto ERP con backend en Python / FastAPI y frontend en Next.js + Tailwind.
 1. Abrir `backend`.
 2. Instalar dependencias:
    - `pip install -r requirements.txt`
+3. Activar el entorno virtual local:
+   - `backend\.venv\Scripts\activate` (cmd)
+   - `backend\.venv\Scripts\Activate.ps1` (PowerShell)
 3. Iniciar servidor:
    - `uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`
 4. Probar API en:

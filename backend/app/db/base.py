@@ -1,3 +1,2 @@
-from sqlalchemy.orm import declarative_base
-
-Base = declarative_base()
+# SQLite/SQLAlchemy support has been removed.
+# This backend uses MongoDB Atlas via Motor for all database access.

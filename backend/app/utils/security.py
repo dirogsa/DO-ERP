@@ -5,7 +5,9 @@ from passlib.context import CryptContext
 
 from app.core.config import settings
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# Build CryptContext from settings so the hashing algorithm is configurable
+pwd_context = CryptContext(schemes=settings.pwd_hash_schemes, deprecated="auto")
+
 
 def hash_password(password: str) -> str:
     return pwd_context.hash(password)

@@ -1,20 +1,16 @@
-from sqlalchemy.orm import Session
-
-from app.models.user import User
 from app.utils.security import hash_password
 
 
-def get_user_by_username(db: Session, username: str) -> User | None:
-    return db.query(User).filter(User.username == username).first()
+async def get_user_by_username(db, username: str) -> dict | None:
+    return await db["users"].find_one({"username": username})
 
 
-def create_user(db: Session, username: str, password: str, is_active: bool = True) -> User:
-    user = User(
-        username=username,
-        hashed_password=hash_password(password),
-        is_active=is_active,
-    )
-    db.add(user)
-    db.commit()
-    db.refresh(user)
-    return user
+async def create_user(db, username: str, password: str, is_active: bool = True) -> dict:
+    user_data = {
+        "username": username,
+        "hashed_password": hash_password(password),
+        "is_active": is_active,
+    }
+    result = await db["users"].insert_one(user_data)
+    user_data["id"] = str(result.inserted_id)
+    return user_data

@@ -6,9 +6,8 @@ Backend escalable para DO-ERP con FastAPI. Esta arquitectura está diseñada par
 
 - `app/main.py`: arranque de FastAPI y configuración global.
 - `app/core/config.py`: configuración centralizada con variables de entorno.
-- `app/db/session.py`: sesión de SQLAlchemy.
-- `app/db/base.py`: base declarativa compartida para modelos.
-- `app/models/user.py`: modelo de usuarios.
+- `app/db/session.py`: cliente MongoDB Atlas para FastAPI.
+- `app/models/user.py`: modelo Pydantic de usuario.
 - `app/schemas/auth.py`: esquemas Pydantic para autenticación.
 - `app/routers/auth.py`: endpoints de login y usuario.
 - `app/routers/health.py`: endpoint de evaluación de salud.

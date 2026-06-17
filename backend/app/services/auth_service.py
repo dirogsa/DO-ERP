@@ -1,15 +1,13 @@
-from sqlalchemy.orm import Session
-
-from app.models.user import User
+from app.services.user_service import get_user_by_username
 from app.utils.security import verify_password, create_access_token
 
 
-def authenticate_user(db: Session, username: str, password: str) -> User | None:
-    user = db.query(User).filter(User.username == username).first()
-    if not user or not verify_password(password, user.hashed_password):
+async def authenticate_user(db, username: str, password: str) -> dict | None:
+    user = await get_user_by_username(db, username)
+    if not user or not verify_password(password, user["hashed_password"]):
         return None
     return user
 
 
-def create_user_token(user: User) -> str:
-    return create_access_token(subject=user.username)
+def create_user_token(user: dict) -> str:
+    return create_access_token(subject=user["username"])
